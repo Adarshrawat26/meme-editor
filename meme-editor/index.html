@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILOVEMEMES</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="title-area">
+      <h1>ILOVEMEMES</h1>
+      <p>make your memes look like agency creatives.</p>
+    </header>
+
+    <main class="workspace">
+
+      <!-- Canvas Section -->
+      <section class="canvas-section">
+        <div class="canvas-box">
+          <canvas id="memeCanvas" width="600" height="600"></canvas>
+
+          <div id="textEditor" class="text-editor hidden">
+            <input id="textEditorInput" type="text" maxlength="80" />
+          </div>
+
+          <label class="upload-hint" id="uploadHint">Upload Image</label>
+        </div>
+
+        <button id="downloadBtn" class="btn-primary full-width">Download Meme</button>
+      </section>
+
+      <!-- Sidebar Tools -->
+      <aside class="tools-panel">
+
+        <label class="upload-btn">
+          Upload Image
+          <input type="file" id="imageInput" accept="image/*" />
+        </label>
+
+        <button id="addTextBtn" class="btn-primary full-width">
+          + Add Text
+        </button>
+
+        <h3>Text Layers</h3>
+        <ul id="layersList" class="layers"></ul>
+
+        <h3>Font Size</h3>
+        <input type="range" id="fontSizeSlider" min="14" max="120" disabled />
+
+        <h3>Font Family</h3>
+        <select id="fontFamilySelect" disabled></select>
+
+        <h3>Colors</h3>
+        <div class="color-group">
+          <label>Text <input type="color" id="fontColorInput" disabled /></label>
+          <label>Outline <input type="color" id="strokeColorInput" disabled /></label>
+        </div>
+
+        <div class="color-group">
+          <label>Opacity <input type="range" id="textOpacitySlider" min="0" max="1" step="0.05" disabled /></label>
+          <label>Outline Width <input type="range" id="strokeWidthSlider" min="1" max="20" disabled /></label>
+        </div>
+
+        <h3>Position</h3>
+        <div class="align-group">
+          <button id="posInsideBtn" class="btn-lite active">Inside</button>
+          <button id="posTopBtn" class="btn-lite">Top</button>
+          <button id="posBottomBtn" class="btn-lite">Bottom</button>
+        </div>
+
+        <h3>Align</h3>
+        <div class="align-group">
+          <button id="alignLeftBtn" class="btn-lite">⬅</button>
+          <button id="alignCenterBtn" class="btn-lite active">⬍</button>
+          <button id="alignRightBtn" class="btn-lite">➡</button>
+        </div>
+
+        <button id="deleteTextBtn" class="btn-danger full-width" disabled>
+          Delete Selected Text
+        </button>
+
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
